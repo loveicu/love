@@ -6,8 +6,54 @@
   <title>我们</title>
   <style>
     html, body { height: 100%; overflow: hidden; }
-    body { margin: 0; }
+    body { margin: 0; font-family: -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif; }
     .page { position: fixed; inset: 0; transition: transform 0.45s ease; }
+
+    /* ===== 小家 UI ===== */ */
+    #p2 { overflow-y: auto; -webkit-overflow-scrolling: touch; background: #fff8fb; }
+    #gate { height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 22px; }
+    #gate p { font-size: 6vw; color: #333; }
+    #pwd { font-size: 8vw; text-align: center; width: 56vw; border: none; border-bottom: 2px solid #aaa; outline: none; background: transparent; letter-spacing: 0.3em; }
+
+    #secret { display: none; min-height: 100%; box-sizing: border-box; max-width: 520px; margin: 0 auto; padding: 34px 18px 48px; }
+    .h-title { text-align: center; font-size: 26px; font-weight: 700; color: #3a3a3a; }
+    .h-names { text-align: center; color: #a08a94; font-size: 13px; margin: 8px 0 24px; letter-spacing: 2px; }
+
+    .h-count { background: linear-gradient(135deg, #ff6b9d, #ff92b8); color: #fff; border-radius: 22px; padding: 24px; text-align: center; box-shadow: 0 10px 26px rgba(255, 107, 157, 0.28); }
+    .h-count .num { font-size: 46px; font-weight: 700; line-height: 1.1; }
+    .h-count .lbl { font-size: 12px; opacity: 0.9; margin-top: 4px; }
+
+    .h-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 18px 0 6px; }
+    .h-card { background: #fff; border-radius: 18px; padding: 16px; text-align: center; box-shadow: 0 3px 14px rgba(150, 100, 120, 0.08); }
+    .h-card a { text-decoration: none; color: inherit; display: block; }
+    .h-card .ic { font-size: 26px; }
+    .h-card .tx { font-size: 13px; color: #666; margin-top: 6px; }
+
+    .h-sec { font-size: 15px; font-weight: 600; color: #4a4a4a; margin: 28px 0 10px; }
+    .quote-card { background: #fff; border-radius: 18px; padding: 20px 18px; font-size: 14px; color: #777; text-align: center; line-height: 1.9; box-shadow: 0 3px 14px rgba(150, 100, 120, 0.08); }
+
+    .ph-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; }
+    .ph-slot { aspect-ratio: 1; border: 1.5px dashed #f0c7d6; border-radius: 14px; display: flex; flex-direction: column; align-items: center; justify-content: center; color: #d9a8ba; font-size: 11px; gap: 4px; background: #fff; }
+    .ph-slot .em { font-size: 20px; }
+
+    .wish-item { display: flex; align-items: center; gap: 10px; background: #fff; padding: 12px 14px; border-radius: 15px; margin-bottom: 8px; box-shadow: 0 3px 12px rgba(150, 100, 120, 0.07); }
+    .wish-item.done .wtxt { text-decoration: line-through; color: #c5b6bd; }
+    .wtick { width: 20px; height: 20px; border-radius: 50%; border: 1.5px solid #f2b8cb; display: flex; align-items: center; justify-content: center; color: #fff; font-size: 12px; flex-shrink: 0; }
+    .wish-item.done .wtick { background: #ff6b9d; border-color: #ff6b9d; }
+    .wtxt { flex: 1; font-size: 14px; color: #555; }
+    .wdel { color: #d8c3cc; font-size: 15px; padding: 2px 6px; }
+    .wish-add { display: flex; gap: 8px; margin-top: 12px; }
+    .wish-add input { flex: 1; border: none; border-bottom: 1.5px solid #f0dce4; outline: none; font-size: 14px; padding: 7px 2px; background: transparent; color: #555; }
+    .wish-add button { border: none; background: #ff6b9d; color: #fff; border-radius: 999px; padding: 7px 18px; font-size: 13px; }
+
+    .cd-row { display: flex; gap: 10px; }
+    .cd-card2 { flex: 1; background: #fff; border-radius: 16px; padding: 14px 10px; text-align: center; box-shadow: 0 3px 12px rgba(150, 100, 120, 0.07); }
+    .cd-card2 .em { font-size: 20px; }
+    .cd-card2 .nm { font-size: 12px; color: #888; margin: 5px 0 3px; }
+    .cd-card2 .ds { font-size: 18px; font-weight: 700; color: #ff6b9d; }
+    .cd-card2 .ds small { font-size: 10px; color: #b9a0ab; font-weight: 400; }
+
+    .h-foot { text-align: center; color: #cfb6c0; font-size: 11px; margin-top: 34px; letter-spacing: 1px; }
   </style>
 </head>
 <body>
@@ -16,18 +62,69 @@
     <p style="text-align:center; font-size:11vw;">路路🩷筱笙</p>
     <p id="t" style="text-align:center; font-size:8vw;"></p>
   </div>
+
   <div class="page" id="p2" style="transform:translateY(100%);">
-    <div id="gate" style="height:100%; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:22px;">
-      <p style="font-size:6vw;">请输入访问密码</p>
-      <input id="pwd" type="password" inputmode="numeric" autocomplete="off" style="font-size:8vw; text-align:center; width:56vw; border:none; border-bottom:2px solid #aaa; outline:none; background:transparent; letter-spacing:0.3em;">
+    <div id="gate">
+      <p>请输入访问密码</p>
+      <input id="pwd" type="password" inputmode="numeric" autocomplete="off" style="font-size:8vw; text-align:center; width:56vw; letter-spacing:0.3em;">
     </div>
-    <div id="secret" style="display:none; height:100%; flex-direction:column; align-items:center; justify-content:center;">
-      <!-- 密码正确后的内容（待添加） -->
-      <p style="font-size:14vw;">♥</p>
+
+    <div id="secret">
+      <div class="h-title">我们的小家</div>
+      <div class="h-names">路路 🩷 筱笙</div>
+
+      <div class="h-count">
+        <div class="num" id="love-days">0</div>
+        <div class="lbl">天 · 自 2026 年 12 月 15 日开始</div>
+      </div>
+
+      <div class="h-grid">
+        <div class="h-card"><a href="#sec-photo"><div class="ic">📷</div><div class="tx">回忆相册</div></a></div>
+        <div class="h-card"><a href="#sec-quote"><div class="ic">💌</div><div class="tx">今日情话</div></a></div>
+        <div class="h-card"><a href="#sec-wish"><div class="ic">✨</div><div class="tx">心愿清单</div></a></div>
+        <div class="h-card"><a href="#sec-day"><div class="ic">🎂</div><div class="tx">重要日子</div></a></div>
+      </div>
+
+      <div class="h-sec" id="sec-quote">💌 今日情话</div>
+      <div class="quote-card" id="today-quote"></div>
+
+      <div class="h-sec" id="sec-photo">📷 回忆相册</div>
+      <div class="ph-grid" id="ph-grid"></div>
+
+      <div class="h-sec" id="sec-wish">✨ 我们的心愿</div>
+      <div id="wish-list"></div>
+      <div class="wish-add">
+        <input id="wish-input" placeholder="写下一个小心愿…">
+        <button id="wish-add-btn">添加</button>
+      </div>
+
+      <div class="h-sec" id="sec-day">🎂 重要日子</div>
+      <div class="cd-row" id="cd-row"></div>
+
+      <div class="h-foot">— 我们的小家 · 只属于两个人 —</div>
     </div>
   </div>
+
   <script>
-    const start = new Date("2026-12-15T00:00:00").getTime();
+    /* ============ 配置区 ============ */
+    const START = "2026-12-15T00:00:00";
+    const PASS = "1215";
+    const QUOTES = [
+      "我见过银河，但只爱一颗星。",
+      "喜欢你，像风走了八千里，不问归期。",
+      "世界很大，可我的眼里只装得下你。",
+      "你是我平淡日子里的星辰。",
+      "往后的每一天，都请多指教。",
+      "想和你从新鲜感走到归属感。",
+      "今天也是超级喜欢你的一天。",
+    ];
+    const DAYS = [
+      { em: "❤️", name: "恋爱纪念日", md: "12-15" },
+      { em: "🎂", name: "路路的生日", md: "01-01" },
+      { em: "🎂", name: "筱笙的生日", md: "01-01" },
+    ];
+    /* ============ 主页计时器 ============ */
+    const start = new Date(START).getTime();
     function tick() {
       const diff = Math.max(0, Date.now() - start);
       const d = Math.floor(diff / 86400000);
@@ -38,7 +135,8 @@
     }
     tick(); setInterval(tick, 1000);
 
-    let page = 1;
+    /* ============ 页面切换 ============ */
+    let page = 1, unlocked = false;
     document.title = "我们";
     function go(n) {
       document.title = n === 2 ? "我们的小家" : "我们";
@@ -48,37 +146,113 @@
       if (n === 2) setTimeout(function () { document.getElementById("pwd").focus(); }, 500);
     }
 
-    // 上滑/下滑手势
     let sy = null;
     addEventListener("touchstart", function (e) { sy = e.touches[0].clientY; }, { passive: true });
-    addEventListener("touchmove", function (e) { e.preventDefault(); }, { passive: false });
+    addEventListener("touchmove", function (e) { if (page === 1) e.preventDefault(); }, { passive: false });
     addEventListener("touchend", function (e) {
       if (sy === null) return;
       const dy = e.changedTouches[0].clientY - sy;
       sy = null;
       if (dy < -60 && page === 1) go(2);
-      else if (dy > 60 && page === 2) go(1);
+      else if (dy > 60 && page === 2 && !unlocked) go(1);
     });
-
-    // 桌面滚轮支持
     let locked = false;
     addEventListener("wheel", function (e) {
       if (locked) return;
       if (e.deltaY > 30 && page === 1) { locked = true; go(2); }
-      else if (e.deltaY < -30 && page === 2) { locked = true; go(1); }
+      else if (e.deltaY < -30 && page === 2 && !unlocked) { locked = true; go(1); }
       if (locked) setTimeout(function () { locked = false; }, 600);
     }, { passive: true });
 
-    // 密码验证
-    const PASS = "1215";
+    /* ============ Cookie 工具 ============ */
+    function setCookie(k, v, days) {
+      const d = new Date();
+      d.setTime(d.getTime() + days * 86400000);
+      document.cookie = k + "=" + v + "; expires=" + d.toUTCString() + "; path=/";
+    }
+    function getCookie(k) {
+      const m = document.cookie.match(new RegExp("(^| )" + k + "=([^;]+)"));
+      return m ? m[2] : null;
+    }
+
+    /* ============ 密码门 ============ */
     document.getElementById("pwd").addEventListener("keydown", function (e) {
       if (e.key !== "Enter") return;
       if (this.value === PASS) {
+        unlocked = true;
+        setCookie("home_unlocked", "1", 30);
         document.getElementById("gate").style.display = "none";
-        document.getElementById("secret").style.display = "flex";
+        document.getElementById("secret").style.display = "block";
       } else {
         this.value = "";
+        this.style.borderBottomColor = "#e94634";
+        const self = this;
+        setTimeout(function () { self.style.borderBottomColor = "#aaa"; }, 900);
       }
+    });
+
+    /* Cookie 记住解锁状态：30 天内免输密码 */
+    if (getCookie("home_unlocked") === "1") {
+      unlocked = true;
+      document.getElementById("gate").style.display = "none";
+      document.getElementById("secret").style.display = "block";
+    }
+
+    /* ============ 小家内容 ============ */
+    const dayNum = Math.max(1, Math.ceil((Date.now() - start) / 86400000));
+    document.getElementById("love-days").textContent = dayNum;
+
+    const doy = Math.floor((Date.now() - new Date(new Date().getFullYear(), 0, 0)) / 86400000);
+    document.getElementById("today-quote").textContent = QUOTES[doy % QUOTES.length];
+
+    const phg = document.getElementById("ph-grid");
+    for (let i = 0; i < 6; i++) {
+      const d = document.createElement("div");
+      d.className = "ph-slot";
+      d.innerHTML = '<span class="em">📷</span><span>照片待添加</span>';
+      phg.appendChild(d);
+    }
+
+    /* 心愿清单（localStorage 持久化） */
+    let wishes = JSON.parse(localStorage.getItem("wishes") || "[\"一起去看一次海\",\"拍一组合照\"]");
+    const wl = document.getElementById("wish-list");
+    function saveW() { localStorage.setItem('wishes', JSON.stringify(wishes)); }
+    function renderW() {
+      wl.innerHTML = "";
+      wishes.forEach(function (w, i) {
+        const d = document.createElement("div");
+        d.className = "wish-item" + (w.done ? " done" : "");
+        d.innerHTML = '<span class="wtick">' + (w.done ? "✓" : "") + '</span><span class="wtxt">' + w.text + '</span><span class="wdel">✕</span>';
+        d.querySelector(".wtick").onclick = function () { w.done = !w.done; saveW(); renderW(); };
+        d.querySelector(".wdel").onclick = function () { wishes.splice(i, 1); saveW(); renderW(); };
+        wl.appendChild(d);
+      });
+    }
+    renderW();
+    document.getElementById("wish-add-btn").onclick = addWish;
+    document.getElementById("wish-input").addEventListener("keydown", function (e) { if (e.key === "Enter") addWish(); });
+    function addWish() {
+      const inp = document.getElementById("wish-input");
+      const v = inp.value.trim();
+      if (!v) return;
+      wishes.push({ text: v, done: false });
+      saveW(); renderW(); inp.value = '';
+    }
+
+    /* 纪念日倒数 */
+    const cdr = document.getElementById("cd-row");
+    function daysUntil(md) {
+      const now = new Date();
+      const p = md.split('-');
+      let tg = new Date(now.getFullYear(), p[0] - 1, p[1]);
+      if (tg < new Date(now.getFullYear(), now.getMonth(), now.getDate())) tg = new Date(now.getFullYear() + 1, p[0] - 1, p[1]);
+      return Math.ceil((tg - now) / 86400000);
+    }
+    DAYS.forEach(function (c) {
+      const d = document.createElement("div");
+      d.className = "cd-card2";
+      d.innerHTML = '<div class="em">' + c.em + '</div><div class="nm">' + c.name + '</div><div class="ds">' + daysUntil(c.md) + '<small> 天</small></div>';
+      cdr.appendChild(d);
     });
   </script>
 </body>
