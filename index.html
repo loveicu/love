@@ -10,7 +10,7 @@
     .page { position: fixed; inset: 0; transition: transform 0.45s ease; }
 
     /* ===== 小家 UI ===== */ */
-    #p2 { overflow-y: auto; -webkit-overflow-scrolling: touch; background: #fff8fb; }
+    #p2 { overflow-y: auto; -webkit-overflow-scrolling: touch; background: #fff8fb; touch-action: pan-y; overscroll-behavior: contain; }
     #gate { height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 22px; }
     #gate p { font-size: 6vw; color: #333; }
     #pwd { font-size: 8vw; text-align: center; width: 56vw; border: none; border-bottom: 2px solid #aaa; outline: none; background: transparent; letter-spacing: 0.3em; }
@@ -148,7 +148,7 @@
 
     let sy = null;
     addEventListener("touchstart", function (e) { sy = e.touches[0].clientY; }, { passive: true });
-    addEventListener("touchmove", function (e) { if (page === 1) e.preventDefault(); }, { passive: false });
+    document.getElementById("p1").addEventListener("touchmove", function (e) { e.preventDefault(); }, { passive: false });
     addEventListener("touchend", function (e) {
       if (sy === null) return;
       const dy = e.changedTouches[0].clientY - sy;
