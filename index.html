@@ -17,7 +17,14 @@
     <p id="t" style="text-align:center; font-size:8vw;"></p>
   </div>
   <div class="page" id="p2" style="transform:translateY(100%);">
-    <!-- 第二页内容（待添加） -->
+    <div id="gate" style="height:100%; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:22px;">
+      <p style="font-size:6vw;">请输入访问密码</p>
+      <input id="pwd" type="password" inputmode="numeric" autocomplete="off" style="font-size:8vw; text-align:center; width:56vw; border:none; border-bottom:2px solid #aaa; outline:none; background:transparent; letter-spacing:0.3em;">
+    </div>
+    <div id="secret" style="display:none; height:100%; flex-direction:column; align-items:center; justify-content:center;">
+      <!-- 密码正确后的内容（待添加） -->
+      <p style="font-size:14vw;">♥</p>
+    </div>
   </div>
   <script>
     const start = new Date("2026-12-15T00:00:00").getTime();
@@ -38,6 +45,7 @@
       page = n;
       document.getElementById("p1").style.transform = n === 2 ? "translateY(-100%)" : "translateY(0)";
       document.getElementById("p2").style.transform = n === 2 ? "translateY(0)" : "translateY(100%)";
+      if (n === 2) setTimeout(function () { document.getElementById("pwd").focus(); }, 500);
     }
 
     // 上滑/下滑手势
@@ -60,6 +68,18 @@
       else if (e.deltaY < -30 && page === 2) { locked = true; go(1); }
       if (locked) setTimeout(function () { locked = false; }, 600);
     }, { passive: true });
+
+    // 密码验证
+    const PASS = "1215";
+    document.getElementById("pwd").addEventListener("keydown", function (e) {
+      if (e.key !== "Enter") return;
+      if (this.value === PASS) {
+        document.getElementById("gate").style.display = "none";
+        document.getElementById("secret").style.display = "flex";
+      } else {
+        this.value = "";
+      }
+    });
   </script>
 </body>
 </html>
